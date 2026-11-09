@@ -22,10 +22,19 @@
 │   ├── robots.txt
 │   ├── sitemap.xml
 │   └── favicon.svg
-├── functions/              ← 之後要加動態功能的地方（見 functions/README.md）
-├── tools/build_pages.py    ← 選用：重新產生所有頁面的腳本
+├── functions/              ← 動態功能（見 functions/README.md）
+├── tools/build_pages.py    ← 頁面產生器
+├── CLAUDE.md               ← 給 Claude Code 接手時先讀
+├── docs/
+│   ├── TRANSFER.md         換到另一台電腦、GitHub 認證設定
+│   └── design-system.md    品牌書：語氣、色彩、排版、動效規範
 └── wrangler.toml
 ```
+
+## 第一次接手這個專案？
+
+讀 `CLAUDE.md`（架構與容易踩的規則），換電腦看 `docs/TRANSFER.md`，
+要動視覺之前先讀 `docs/design-system.md`。
 
 ## 改內容
 
