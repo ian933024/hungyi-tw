@@ -78,11 +78,12 @@ public/                    ← Cloudflare Pages 的輸出目錄，整個網站
   index.html               首頁
   research/ publications/ teaching/ dev/    內頁
   notes/                   部落格，結構已備好但尚未開放（noindex）
-  dashboard/               私人儀表板，不在導覽列、noindex（見 docs/DASHBOARD.md）
+  dashboard/               私人儀表板，不在導覽列、noindex；樣式與網站脫鉤（見 docs/DASHBOARD.md）
   assets/css/tokens.css    design system 的 token：顏色、字級、間距、圓角
   assets/css/site.css      版面與元件
   assets/js/site.js        語言切換、主題切換、進場過場（非必要，關掉仍完整可讀）
-  assets/js/dashboard.js   儀表板的資料層，API_BASE = null 代表靜態模式
+  assets/css/dashboard.css 儀表板專用樣式（自己的 --d-* 變數、全黑體，不吃 tokens.css）
+  assets/js/dashboard.js   儀表板的切換、時鐘、快捷鍵與資料層，API_BASE = null 代表靜態模式
   _headers                 安全標頭與快取規則
   _redirects               轉址規則
 functions/                 Cloudflare Pages Functions（動態層）
@@ -124,6 +125,9 @@ curl -s https://hungyi-tw.net/api/ping        # 應回 {"ok":true,...}
 （`ink` / `ink-muted` / `ink-subtle`），不要更多。襯線給標題、無襯線給正文，`h3` 是
 刻意的例外。動效只有三種：進場淡入 320ms、hover 變色 120ms、換頁淡入淡出，全部遵守
 `prefers-reduced-motion`。
+
+以上規範只管公開的學術頁面。`/dashboard` 是刻意脫鉤的工具頁，全黑體、講資訊密度，
+規範寫在 `docs/DASHBOARD.md` 與 `assets/css/dashboard.css` 開頭。
 
 ## 待確認 / 待辦
 

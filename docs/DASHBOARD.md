@@ -1,7 +1,13 @@
 # Dashboard — 現況與接後端的方式
 
 `/dashboard` 是給使用者自己用的入口頁。目前是**純靜態**的連結啟動器，沒有任何
-JavaScript 也完整可用。這份文件說明它現在長怎樣，以及之後要把後端架在實驗室電腦時
+JavaScript 也完整可用。
+
+這一頁**刻意與個人網站脫鉤**：不用 `tokens.css`、`site.css`、`site.js`，也不用
+`build_pages.py` 的 `head()`／`header()`／`FOOTER`，而是自帶
+`assets/css/dashboard.css`（自己的 `--d-*` 色彩與尺寸變數、全黑體）和
+`assets/js/dashboard.js`（語言／主題切換、時鐘、數字鍵開啟連結、後端資料）。
+個人網站改版不會動到這一頁，反之亦然。語言與主題偏好兩邊共用同一組 localStorage 鍵。這份文件說明它現在長怎樣，以及之後要把後端架在實驗室電腦時
 該怎麼接。
 
 ## 現況
@@ -11,10 +17,12 @@ JavaScript 也完整可用。這份文件說明它現在長怎樣，以及之後
 | 網址 | <https://hungyi-tw.net/dashboard> （`/dash` 會轉過去） |
 | 導覽列 | 不放。這是私人頁面，不該出現在學術門面的導覽裡 |
 | 搜尋引擎 | `noindex, nofollow` ＋ `robots.txt` 的 `Disallow: /dashboard/` |
-| 內容 | 四個連結卡片，寫在 `tools/build_pages.py` 的 `DASH_LINKS` |
+| 內容 | 連結磚寫在 `tools/build_pages.py` 的 `DASH_LINKS`（前九個對應數字鍵 1–9）；三個資料面板寫在 `DASH_PANELS` |
 | 資料層 | `public/assets/js/dashboard.js`，`API_BASE = null` 代表靜態模式 |
 
-頁面上方有一個狀態指示：灰點是靜態模式、靛青點是已連上後端、赭紅點是後端沒回應。
+頂列有一個狀態膠囊：灰點是靜態模式、綠點是已連上後端、橘點是後端沒回應。
+資料面板在靜態模式下顯示「接上後端後顯示」的空狀態；某個鍵後端沒給或是空陣列時，
+該面板也維持空狀態。
 
 ## ⚠️ 先講安全性
 
@@ -33,7 +41,7 @@ Applications）把 `/dashboard` 和 API 都圈起來，設成只有你的 Google
 ### 1. 實驗室電腦跑一個回傳 JSON 的服務
 
 端點：`GET /dashboard`，回傳下面這個格式。四個鍵都是選用的——沒有的就不要放，
-對應的區塊會維持隱藏。
+對應的面板會維持空狀態。
 
 ```json
 {
@@ -135,8 +143,8 @@ CSP 已經在 `public/_headers` 預先放行 `https://api.hungyi-tw.net`，不�
 
 ## 失效時會怎樣
 
-後端沒回應、逾時（4 秒）、回傳非 2xx 或不是合法 JSON，都會被接住：狀態點轉成赭紅、
-顯示「後端無回應，顯示靜態內容」，連結啟動器照常可用。實驗室電腦關機不會讓這一頁壞掉。
+後端沒回應、逾時（4 秒）、回傳非 2xx 或不是合法 JSON，都會被接住：狀態點轉成橘色、
+顯示「後端無回應」，連結磚照常可用。實驗室電腦關機不會讓這一頁壞掉。
 
 ## 要加新連結
 

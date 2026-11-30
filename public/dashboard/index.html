@@ -1,33 +1,22 @@
 <!DOCTYPE html>
-<html lang="zh-Hant-TW" data-lang="zh" class="no-js"
-      data-title-zh="儀表板 — 余竑毅" data-title-en="Dashboard — Hung-Yi Yu"
-      data-desc-zh="個人儀表板：工具與服務的入口。" data-desc-en="Personal dashboard: entry points to tools and services.">
+<html lang="zh-Hant-TW" data-lang="zh"
+      data-title-zh="儀表板" data-title-en="Dashboard">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>儀表板 — 余竑毅</title>
-  <meta name="description" content="個人儀表板：工具與服務的入口。">
+  <title>儀表板</title>
   <meta name="robots" content="noindex, nofollow">
-  <link rel="canonical" href="https://hungyi-tw.net/dashboard/">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="儀表板 — 余竑毅">
-  <meta property="og:description" content="個人儀表板：工具與服務的入口。">
-  <meta property="og:url" content="https://hungyi-tw.net/dashboard/">
-  <meta property="og:locale" content="zh_TW">
-  <meta property="og:locale:alternate" content="en_US">
-  <meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#151412" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171a1f" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;family=Noto+Serif+TC:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Sans+TC:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400&amp;display=swap">
-  <link rel="stylesheet" href="/assets/css/tokens.css?v=38361ec3">
-  <link rel="stylesheet" href="/assets/css/site.css?v=c15f47cd">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="/assets/css/dashboard.css?v=72f4b32f">
   <script>
-    /* 在畫面繪製前套用語言與主題，避免切換時閃一下 */
+    /* 在畫面繪製前套用語言與主題，避免閃一下。偏好與個人網站共用同一組 localStorage 鍵。 */
     (function () {
       var r = document.documentElement;
-      r.classList.remove('no-js');
       try {
         var l = localStorage.getItem('lang');
         if (l !== 'zh' && l !== 'en') l = /^zh/i.test(navigator.language || '') ? 'zh' : 'en';
@@ -36,131 +25,114 @@
         var t = localStorage.getItem('theme');
         if (t === 'light' || t === 'dark') r.setAttribute('data-theme', t);
       } catch (e) {}
-      setTimeout(function () { r.classList.add('reveal-fallback'); }, 2000);
     })();
   </script>
 </head>
 <body>
-  <a class="skip-link body-sm" href="#main"><span class="i18n-zh">跳到主要內容</span><span class="i18n-en">Skip to content</span></a>
-  <header class="site-header">
-    <div class="wrap wrap--wide">
-      <div class="site-header__bar">
-        <a class="site-header__mark" href="/"><span class="i18n-zh">余竑毅</span><span class="i18n-en">Hung-Yi Yu</span></a>
-        <nav class="site-nav label" aria-label="Main">
-          <a href="/research/">RESEARCH</a>
-          <a href="/publications/">PUBLICATIONS</a>
-          <a href="/teaching/">TEACHING</a>
-          <a href="/dev/">DEV</a>
-        </nav>
-        <div class="site-header__aside label">
-          <a href="https://github.com/ian933024" rel="me noopener" target="_blank">GITHUB</a>
-          <button class="lang-toggle" type="button" data-lang-toggle data-lang-label="en">EN</button>
-          <button class="theme-toggle" type="button" data-theme-toggle>DARK</button>
-        </div>
+  <a class="skip-link" href="#main"><span class="i18n-zh">跳到主要內容</span><span class="i18n-en">Skip to content</span></a>
+  <header class="d-bar">
+    <div class="d-wrap d-bar__inner">
+      <h1 class="d-bar__title"><span class="i18n-zh">儀表板</span><span class="i18n-en">Dashboard</span></h1>
+      <span class="d-status" role="status">
+        <span class="d-dot" data-dash-dot data-state="static" aria-hidden="true"></span>
+        <span data-dash-text><span class="i18n-zh">靜態模式</span><span class="i18n-en">Static mode</span></span>
+      </span>
+      <span class="d-bar__spacer"></span>
+      <time class="d-bar__clock mono" data-dash-clock></time>
+      <div class="d-bar__tools">
+        <button class="d-btn" type="button" data-lang-toggle>EN</button>
+        <button class="d-btn" type="button" data-theme-toggle><span class="i18n-zh">深色</span><span class="i18n-en">Dark</span></button>
       </div>
     </div>
   </header>
 
-  <main id="main">
-    <div class="wrap wrap--wide page-head">
-      <p class="page-head__kicker label">DASHBOARD</p>
-      <h1 class="page-head__title display-l i18n-zh">儀表板</h1><h1 class="page-head__title display-l i18n-en">Dashboard</h1>
-      <p class="page-head__intro body i18n-zh">自己用的入口頁，不在導覽列裡，也不開放搜尋引擎收錄。</p><p class="page-head__intro body i18n-en">A private landing page for my own use. Not in the navigation, and not indexed.</p>
-      <p class="dash-status caption">
-        <span class="dash-status__dot" data-dash-dot data-state="static" aria-hidden="true"></span>
-        <span data-dash-text><span class="i18n-zh">靜態模式 · 尚未接上後端</span><span class="i18n-en">Static mode · backend not connected</span></span>
-      </p>
-    </div>
-    <section class="section wrap wrap--wide reveal">
-      <p class="section__kicker label">SERVICES</p>
-      <div class="section__row">
-        <h2 class="section__title h1 i18n-zh">工具與服務</h2><h2 class="section__title h1 i18n-en">Tools and Services</h2>
+  <main id="main" class="d-wrap d-main">
+    <section class="d-section" aria-labelledby="s-links">
+      <div class="d-section__head">
+        <h2 class="d-section__title" id="s-links"><span class="i18n-zh">工具與服務</span><span class="i18n-en">Tools and services</span></h2>
+        <span class="d-count mono">4</span>
+        <span class="d-section__hint"><span class="i18n-zh">按數字鍵直接開啟</span><span class="i18n-en">Press a number key to open</span></span>
       </div>
-      <div class="section__body">
-        <div class="card-grid">
-        <a class="card card--link" href="https://hungyi-tw.net/">
-          <div class="card__top">
-            <h3 class="card__title h2"><span class="i18n-zh">個人網站</span><span class="i18n-en">Personal site</span></h3>
-            
-          </div>
-          <p class="card__desc body-sm"><span class="i18n-zh">這個站本身。研究、發表、教學與開發的公開門面。</span><span class="i18n-en">This site. The public front for research, presentations, teaching and builds.</span></p>
-          <p class="card__stats mono-sm"><span>hungyi-tw.net</span></p>
-        </a>
-        <a class="card card--link" href="https://projects.hungyi-tw.net/" target="_blank" rel="noopener">
-          <div class="card__top">
-            <h3 class="card__title h2"><span class="i18n-zh">專案管理</span><span class="i18n-en">Project management</span></h3>
-            <span class="tag tag--accent"><span class="i18n-zh">自架</span><span class="i18n-en">Self-hosted</span></span>
-          </div>
-          <p class="card__desc body-sm"><span class="i18n-zh">自架的專案與任務追蹤。</span><span class="i18n-en">Self-hosted project and task tracking.</span></p>
-          <p class="card__stats mono-sm"><span>projects.hungyi-tw.net</span></p>
-        </a>
-        <a class="card card--link" href="https://foliowl.hungyi-tw.net/" target="_blank" rel="noopener">
-          <div class="card__top">
-            <h3 class="card__title h2"><span class="i18n-zh">履歷系統</span><span class="i18n-en">CV builder</span></h3>
-            <span class="tag tag--accent"><span class="i18n-zh">自架</span><span class="i18n-en">Self-hosted</span></span>
-          </div>
-          <p class="card__desc body-sm"><span class="i18n-zh">foliowl：版本化的經歷庫與學術履歷產生器。這個網站的內容就是從它匯出的。</span><span class="i18n-en">foliowl: a versioned experience archive and academic CV builder. This site&#39;s content was exported from it.</span></p>
-          <p class="card__stats mono-sm"><span>foliowl.hungyi-tw.net</span></p>
-        </a>
-        <a class="card card--link" href="https://ian933024.github.io/teacher_exam/notes/#/" target="_blank" rel="noopener">
-          <div class="card__top">
-            <h3 class="card__title h2"><span class="i18n-zh">貓頭鷹教檢</span><span class="i18n-en">Owl Teacher Exam</span></h3>
-            
-          </div>
-          <p class="card__desc body-sm"><span class="i18n-zh">教師資格考的筆記與複習工具。</span><span class="i18n-en">Notes and revision tool for the teacher certification exam.</span></p>
-          <p class="card__stats mono-sm"><span>ian933024.github.io</span></p>
-        </a>
-        </div>
-      </div>
+      <ul class="d-tiles">
+          <li><a class="d-tile" href="https://hungyi-tw.net/" data-dash-link>
+            <span class="d-tile__top">
+              <span class="d-tile__name"><span class="i18n-zh">個人網站</span><span class="i18n-en">Personal site</span></span>
+              
+              <span class="d-tile__arrow" aria-hidden="true">↗</span>
+            </span>
+            <span class="d-tile__desc"><span class="i18n-zh">研究、發表、教學與開發的公開門面。</span><span class="i18n-en">The public front for research, presentations, teaching and builds.</span></span>
+            <span class="d-tile__foot mono"><span class="d-tile__host">hungyi-tw.net</span><span class="d-kbd mono" aria-hidden="true">1</span></span>
+          </a></li>
+          <li><a class="d-tile" href="https://projects.hungyi-tw.net/" target="_blank" rel="noopener" data-dash-link>
+            <span class="d-tile__top">
+              <span class="d-tile__name"><span class="i18n-zh">專案管理</span><span class="i18n-en">Projects</span></span>
+              <span class="d-chip"><span class="i18n-zh">自架</span><span class="i18n-en">Self-hosted</span></span>
+              <span class="d-tile__arrow" aria-hidden="true">↗</span>
+            </span>
+            <span class="d-tile__desc"><span class="i18n-zh">自架的專案與任務追蹤。</span><span class="i18n-en">Self-hosted project and task tracking.</span></span>
+            <span class="d-tile__foot mono"><span class="d-tile__host">projects.hungyi-tw.net</span><span class="d-kbd mono" aria-hidden="true">2</span></span>
+          </a></li>
+          <li><a class="d-tile" href="https://foliowl.hungyi-tw.net/" target="_blank" rel="noopener" data-dash-link>
+            <span class="d-tile__top">
+              <span class="d-tile__name"><span class="i18n-zh">履歷系統</span><span class="i18n-en">CV builder</span></span>
+              <span class="d-chip"><span class="i18n-zh">自架</span><span class="i18n-en">Self-hosted</span></span>
+              <span class="d-tile__arrow" aria-hidden="true">↗</span>
+            </span>
+            <span class="d-tile__desc"><span class="i18n-zh">foliowl：版本化的經歷庫與學術履歷產生器。</span><span class="i18n-en">foliowl: a versioned experience archive and academic CV builder.</span></span>
+            <span class="d-tile__foot mono"><span class="d-tile__host">foliowl.hungyi-tw.net</span><span class="d-kbd mono" aria-hidden="true">3</span></span>
+          </a></li>
+          <li><a class="d-tile" href="https://ian933024.github.io/teacher_exam/notes/#/" target="_blank" rel="noopener" data-dash-link>
+            <span class="d-tile__top">
+              <span class="d-tile__name"><span class="i18n-zh">貓頭鷹教檢</span><span class="i18n-en">Owl Teacher Exam</span></span>
+              
+              <span class="d-tile__arrow" aria-hidden="true">↗</span>
+            </span>
+            <span class="d-tile__desc"><span class="i18n-zh">教師資格考的筆記與複習工具。</span><span class="i18n-en">Notes and revision tool for the teacher certification exam.</span></span>
+            <span class="d-tile__foot mono"><span class="d-tile__host">ian933024.github.io</span><span class="d-kbd mono" aria-hidden="true">4</span></span>
+          </a></li>
+      </ul>
     </section>
-    <section class="section wrap wrap--wide" data-dash-section="projects" hidden>
-      <p class="section__kicker label">TRACKING</p>
-      <div class="section__row">
-        <h2 class="section__title h1 i18n-zh">專案追蹤</h2><h2 class="section__title h1 i18n-en">Project Tracking</h2>
+
+    <section class="d-section" aria-labelledby="s-data">
+      <div class="d-section__head">
+        <h2 class="d-section__title" id="s-data"><span class="i18n-zh">實驗室</span><span class="i18n-en">Lab</span></h2>
       </div>
-      <div class="section__body">
-        <ul class="entry-list" data-dash-slot="projects"></ul>
-      </div>
-    </section>
-    <section class="section wrap wrap--wide" data-dash-section="deadlines" hidden>
-      <p class="section__kicker label">DEADLINES</p>
-      <div class="section__row">
-        <h2 class="section__title h1 i18n-zh">近期截止</h2><h2 class="section__title h1 i18n-en">Upcoming Deadlines</h2>
-      </div>
-      <div class="section__body">
-        <ul class="entry-list" data-dash-slot="deadlines"></ul>
-      </div>
-    </section>
-    <section class="section wrap wrap--wide" data-dash-section="services" hidden>
-      <p class="section__kicker label">STATUS</p>
-      <div class="section__row">
-        <h2 class="section__title h1 i18n-zh">系統狀態</h2><h2 class="section__title h1 i18n-en">System Status</h2>
-      </div>
-      <div class="section__body">
-        <ul class="entry-list" data-dash-slot="services"></ul>
+      <div class="d-panels">
+        <section class="d-panel" data-dash-panel="projects" aria-labelledby="p-projects">
+          <header class="d-panel__head">
+            <h3 class="d-panel__title" id="p-projects"><span class="i18n-zh">專案追蹤</span><span class="i18n-en">Projects</span></h3>
+            <span class="d-count mono" data-dash-count="projects"></span>
+          </header>
+          <ul class="d-list" data-dash-slot="projects"></ul>
+          <p class="d-empty"><span class="i18n-zh">接上後端後顯示</span><span class="i18n-en">Shown once the backend is connected</span></p>
+        </section>
+        <section class="d-panel" data-dash-panel="deadlines" aria-labelledby="p-deadlines">
+          <header class="d-panel__head">
+            <h3 class="d-panel__title" id="p-deadlines"><span class="i18n-zh">近期截止</span><span class="i18n-en">Deadlines</span></h3>
+            <span class="d-count mono" data-dash-count="deadlines"></span>
+          </header>
+          <ul class="d-list" data-dash-slot="deadlines"></ul>
+          <p class="d-empty"><span class="i18n-zh">接上後端後顯示</span><span class="i18n-en">Shown once the backend is connected</span></p>
+        </section>
+        <section class="d-panel" data-dash-panel="services" aria-labelledby="p-services">
+          <header class="d-panel__head">
+            <h3 class="d-panel__title" id="p-services"><span class="i18n-zh">系統狀態</span><span class="i18n-en">System status</span></h3>
+            <span class="d-count mono" data-dash-count="services"></span>
+          </header>
+          <ul class="d-list" data-dash-slot="services"></ul>
+          <p class="d-empty"><span class="i18n-zh">接上後端後顯示</span><span class="i18n-en">Shown once the backend is connected</span></p>
+        </section>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap wrap--wide site-footer__inner">
-      <div class="site-footer__cols">
-        <div>
-          <p class="site-footer__label label">CONTACT</p>
-          <a class="site-footer__mail" href="mailto:ian933024@gmail.com">ian933024 [at] gmail.com</a>
-        </div>
-        <nav class="site-footer__links label" aria-label="Links">
-          <a href="https://github.com/ian933024" rel="me noopener" target="_blank">GITHUB</a>
-        </nav>
-      </div>
-      <div class="site-footer__bottom caption">
-        <span><span class="i18n-zh">新竹 · 台灣</span><span class="i18n-en">Hsinchu, Taiwan</span></span>
-        <span class="mono-sm"><span class="i18n-zh">最後更新 </span><span class="i18n-en">Updated </span>2026.11.30</span>
-      </div>
+  <footer class="d-wrap">
+    <div class="d-foot">
+      <span><span class="i18n-zh">僅供自用 · 不收錄於搜尋引擎</span><span class="i18n-en">Private · not indexed</span></span>
+      <a href="/">hungyi-tw.net</a>
     </div>
   </footer>
 
-  <script src="/assets/js/site.js?v=839bc84c" defer></script>
-  <script src="/assets/js/dashboard.js?v=ca4418ec" defer></script>
+  <script src="/assets/js/dashboard.js?v=e3bc2007" defer></script>
 </body>
 </html>

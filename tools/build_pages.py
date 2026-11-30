@@ -557,46 +557,29 @@ print("done")
 # ==========================================================================
 # Dashboard（私人儀表板）
 #
-# 刻意不放進 NAV、head() 帶 noindex、robots.txt 也擋掉：這是給自己用的頁面，
-# 不該出現在學術門面的導覽列或搜尋結果裡。網址直接打 /dashboard 即可。
+# 刻意與個人網站脫鉤：不用 head()/header()/FOOTER，也不載入 tokens.css、
+# site.css、site.js，而是自帶 assets/css/dashboard.css 與 assets/js/dashboard.js。
+# 網站之後改版不會牽動這一頁；這一頁全用黑體、講求資訊密度，不套學術門面的規範。
 #
-# 現在是純靜態的連結啟動器。未來接上實驗室電腦的後端（Cloudflare Tunnel →
-# api.hungyi-tw.net）之後，下面那些 hidden 的區塊會由 assets/js/dashboard.js
-# 填上資料並顯示出來；後端該回傳什麼格式寫在 docs/DASHBOARD.md。
+# 不放進 NAV、帶 noindex、robots.txt 也擋掉。網址直接打 /dashboard（或 /dash）。
+#
+# 現在是靜態的連結啟動器；三個資料面板先顯示空狀態，等實驗室電腦的後端
+# （Cloudflare Tunnel → api.hungyi-tw.net）接上後由 dashboard.js 填入。
+# 後端該回傳什麼格式寫在 docs/DASHBOARD.md。
 # ==========================================================================
 
-def link_card(title_zh, title_en, href, host, desc_zh, desc_en, tag_zh="", tag_en=""):
-    """整張卡片都是連結的啟動器卡。"""
-    external = not href.startswith("https://hungyi-tw.net")
-    attrs = ' target="_blank" rel="noopener"' if external else ''
-    tag = ''
-    if tag_zh:
-        tag = '<span class="tag tag--accent">' + t(tag_zh, tag_en) + '</span>'
-    return ('        <a class="card card--link" href="' + href + '"' + attrs + '>\n'
-            '          <div class="card__top">\n'
-            '            <h3 class="card__title h2">' + t(title_zh, title_en) + '</h3>\n'
-            '            ' + tag + '\n'
-            '          </div>\n'
-            '          <p class="card__desc body-sm">' + t(desc_zh, desc_en) + '</p>\n'
-            '          <p class="card__stats mono-sm"><span>' + host + '</span></p>\n'
-            '        </a>')
-
-
-def link_cards(items):
-    return '        <div class="card-grid">\n' + "\n".join(link_card(*i) for i in items) + "\n        </div>"
-
-
-# 要加新連結就改這個清單，然後重跑產生器。
+# 要加新連結就改這個清單，然後重跑產生器。前九個會依序對應鍵盤 1–9。
+# 欄位：中文名稱, 英文名稱, 網址, 顯示的網域, 中文說明, 英文說明, 標籤中文, 標籤英文
 DASH_LINKS = [
     ("個人網站", "Personal site", "https://hungyi-tw.net/", "hungyi-tw.net",
-     "這個站本身。研究、發表、教學與開發的公開門面。",
-     "This site. The public front for research, presentations, teaching and builds.", "", ""),
-    ("專案管理", "Project management", "https://projects.hungyi-tw.net/", "projects.hungyi-tw.net",
+     "研究、發表、教學與開發的公開門面。",
+     "The public front for research, presentations, teaching and builds.", "", ""),
+    ("專案管理", "Projects", "https://projects.hungyi-tw.net/", "projects.hungyi-tw.net",
      "自架的專案與任務追蹤。",
      "Self-hosted project and task tracking.", "自架", "Self-hosted"),
     ("履歷系統", "CV builder", "https://foliowl.hungyi-tw.net/", "foliowl.hungyi-tw.net",
-     "foliowl：版本化的經歷庫與學術履歷產生器。這個網站的內容就是從它匯出的。",
-     "foliowl: a versioned experience archive and academic CV builder. This site&#39;s content was exported from it.",
+     "foliowl：版本化的經歷庫與學術履歷產生器。",
+     "foliowl: a versioned experience archive and academic CV builder.",
      "自架", "Self-hosted"),
     ("貓頭鷹教檢", "Owl Teacher Exam", "https://ian933024.github.io/teacher_exam/notes/#/",
      "ian933024.github.io",
@@ -604,48 +587,121 @@ DASH_LINKS = [
      "Notes and revision tool for the teacher certification exam.", "", ""),
 ]
 
+# 資料面板：(slot, 中文標題, 英文標題)。slot 對應後端 JSON 的鍵與 dashboard.js 的 SHAPES。
+DASH_PANELS = [
+    ("projects",  "專案追蹤", "Projects"),
+    ("deadlines", "近期截止", "Deadlines"),
+    ("services",  "系統狀態", "System status"),
+]
 
-def pending_section(slot, kicker, title_zh, title_en):
-    """預留給後端的區塊：靜態時 hidden，dashboard.js 拿到資料才顯示。"""
-    return ('    <section class="section wrap wrap--wide" data-dash-section="' + slot + '" hidden>\n'
-            '      <p class="section__kicker label">' + kicker + '</p>\n'
-            '      <div class="section__row">\n'
-            '        ' + tb('h2', 'section__title h1', title_zh, title_en) + '\n'
-            '      </div>\n'
-            '      <div class="section__body">\n'
-            '        <ul class="entry-list" data-dash-slot="' + slot + '"></ul>\n'
-            '      </div>\n'
-            '    </section>\n')
+DASH_BOOT = """<script>
+    /* 在畫面繪製前套用語言與主題，避免閃一下。偏好與個人網站共用同一組 localStorage 鍵。 */
+    (function () {
+      var r = document.documentElement;
+      try {
+        var l = localStorage.getItem('lang');
+        if (l !== 'zh' && l !== 'en') l = /^zh/i.test(navigator.language || '') ? 'zh' : 'en';
+        r.setAttribute('data-lang', l);
+        r.setAttribute('lang', l === 'en' ? 'en' : 'zh-Hant-TW');
+        var t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') r.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>"""
 
 
-dashboard = head(
-    "儀表板 — 余竑毅", "Dashboard — Hung-Yi Yu",
-    "個人儀表板：工具與服務的入口。", "Personal dashboard: entry points to tools and services.",
-    "/dashboard/", noindex=True,
-) + header(None) + page_head_block(
-    "DASHBOARD", "儀表板", "Dashboard",
-    "自己用的入口頁，不在導覽列裡，也不開放搜尋引擎收錄。",
-    "A private landing page for my own use. Not in the navigation, and not indexed.",
-).replace('    </div>\n', ''
-    '      <p class="dash-status caption">\n'
-    '        <span class="dash-status__dot" data-dash-dot data-state="static" aria-hidden="true"></span>\n'
-    '        <span data-dash-text>' + t('靜態模式 · 尚未接上後端',
-                                        'Static mode · backend not connected') + '</span>\n'
-    '      </p>\n'
-    '    </div>\n', 1) + section(
-    "SERVICES", "工具與服務", "Tools and Services",
-    link_cards(DASH_LINKS),
-) + pending_section(
-    "projects", "TRACKING", "專案追蹤", "Project Tracking"
-) + pending_section(
-    "deadlines", "DEADLINES", "近期截止", "Upcoming Deadlines"
-) + pending_section(
-    "services", "STATUS", "系統狀態", "System Status"
-) + FOOTER
+def dash_tile(i, item):
+    title_zh, title_en, href, host, desc_zh, desc_en, tag_zh, tag_en = item
+    external = not href.startswith(SITE)
+    attrs = ' target="_blank" rel="noopener"' if external else ''
+    chip = ('<span class="d-chip">' + t(tag_zh, tag_en) + '</span>') if tag_zh else ''
+    kbd = ('<span class="d-kbd mono" aria-hidden="true">' + str(i + 1) + '</span>') if i < 9 else ''
+    return ('          <li><a class="d-tile" href="' + href + '"' + attrs + ' data-dash-link>\n'
+            '            <span class="d-tile__top">\n'
+            '              <span class="d-tile__name">' + t(title_zh, title_en) + '</span>\n'
+            '              ' + chip + '\n'
+            '              <span class="d-tile__arrow" aria-hidden="true">↗</span>\n'
+            '            </span>\n'
+            '            <span class="d-tile__desc">' + t(desc_zh, desc_en) + '</span>\n'
+            '            <span class="d-tile__foot mono"><span class="d-tile__host">' + host + '</span>' + kbd + '</span>\n'
+            '          </a></li>')
 
-dashboard = dashboard.replace(
-    '  <script src="' + asset('/assets/js/site.js') + '" defer></script>\n',
-    '  <script src="' + asset('/assets/js/site.js') + '" defer></script>\n'
-    '  <script src="' + asset('/assets/js/dashboard.js') + '" defer></script>\n', 1)
+
+def dash_panel(slot, title_zh, title_en):
+    return ('        <section class="d-panel" data-dash-panel="' + slot + '" aria-labelledby="p-' + slot + '">\n'
+            '          <header class="d-panel__head">\n'
+            '            <h3 class="d-panel__title" id="p-' + slot + '">' + t(title_zh, title_en) + '</h3>\n'
+            '            <span class="d-count mono" data-dash-count="' + slot + '"></span>\n'
+            '          </header>\n'
+            '          <ul class="d-list" data-dash-slot="' + slot + '"></ul>\n'
+            '          <p class="d-empty">' + t('接上後端後顯示', 'Shown once the backend is connected') + '</p>\n'
+            '        </section>')
+
+
+dashboard = (
+    '<!DOCTYPE html>\n'
+    '<html lang="zh-Hant-TW" data-lang="zh"\n'
+    '      data-title-zh="儀表板" data-title-en="Dashboard">\n'
+    '<head>\n'
+    '  <meta charset="utf-8">\n'
+    '  <meta name="viewport" content="width=device-width, initial-scale=1">\n'
+    '  <title>儀表板</title>\n'
+    '  <meta name="robots" content="noindex, nofollow">\n'
+    '  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">\n'
+    '  <meta name="theme-color" content="#171a1f" media="(prefers-color-scheme: dark)">\n'
+    '  <link rel="icon" href="/favicon.svg" type="image/svg+xml">\n'
+    '  <link rel="preconnect" href="https://fonts.googleapis.com">\n'
+    '  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
+    '  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600&amp;display=swap">\n'
+    '  <link rel="stylesheet" href="' + asset('/assets/css/dashboard.css') + '">\n'
+    '  ' + DASH_BOOT + '\n'
+    '</head>\n'
+    '<body>\n'
+    '  <a class="skip-link" href="#main">' + t('跳到主要內容', 'Skip to content') + '</a>\n'
+    '  <header class="d-bar">\n'
+    '    <div class="d-wrap d-bar__inner">\n'
+    '      <h1 class="d-bar__title">' + t('儀表板', 'Dashboard') + '</h1>\n'
+    '      <span class="d-status" role="status">\n'
+    '        <span class="d-dot" data-dash-dot data-state="static" aria-hidden="true"></span>\n'
+    '        <span data-dash-text>' + t('靜態模式', 'Static mode') + '</span>\n'
+    '      </span>\n'
+    '      <span class="d-bar__spacer"></span>\n'
+    '      <time class="d-bar__clock mono" data-dash-clock></time>\n'
+    '      <div class="d-bar__tools">\n'
+    '        <button class="d-btn" type="button" data-lang-toggle>EN</button>\n'
+    '        <button class="d-btn" type="button" data-theme-toggle>' + t('深色', 'Dark') + '</button>\n'
+    '      </div>\n'
+    '    </div>\n'
+    '  </header>\n\n'
+    '  <main id="main" class="d-wrap d-main">\n'
+    '    <section class="d-section" aria-labelledby="s-links">\n'
+    '      <div class="d-section__head">\n'
+    '        <h2 class="d-section__title" id="s-links">' + t('工具與服務', 'Tools and services') + '</h2>\n'
+    '        <span class="d-count mono">' + str(len(DASH_LINKS)) + '</span>\n'
+    '        <span class="d-section__hint">' + t('按數字鍵直接開啟', 'Press a number key to open') + '</span>\n'
+    '      </div>\n'
+    '      <ul class="d-tiles">\n'
+    + "\n".join(dash_tile(i, x) for i, x in enumerate(DASH_LINKS)) + '\n'
+    '      </ul>\n'
+    '    </section>\n\n'
+    '    <section class="d-section" aria-labelledby="s-data">\n'
+    '      <div class="d-section__head">\n'
+    '        <h2 class="d-section__title" id="s-data">' + t('實驗室', 'Lab') + '</h2>\n'
+    '      </div>\n'
+    '      <div class="d-panels">\n'
+    + "\n".join(dash_panel(*p) for p in DASH_PANELS) + '\n'
+    '      </div>\n'
+    '    </section>\n'
+    '  </main>\n\n'
+    '  <footer class="d-wrap">\n'
+    '    <div class="d-foot">\n'
+    '      <span>' + t('僅供自用 · 不收錄於搜尋引擎', 'Private · not indexed') + '</span>\n'
+    '      <a href="/">hungyi-tw.net</a>\n'
+    '    </div>\n'
+    '  </footer>\n\n'
+    '  <script src="' + asset('/assets/js/dashboard.js') + '" defer></script>\n'
+    '</body>\n'
+    '</html>\n'
+)
 
 write("public/dashboard/index.html", dashboard)
