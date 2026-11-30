@@ -585,6 +585,20 @@ DASH_LINKS = [
      "ian933024.github.io",
      "教師資格考的筆記與複習工具。",
      "Notes and revision tool for the teacher certification exam.", "", ""),
+    # 下面兩個是 Google 上的私人檔案：網址會跟著公開 repo 曝光，安全完全靠 Google 的
+    # 共用設定。務必維持「限制存取」，不要改成「知道連結的任何人」。
+    ("密碼本", "Password sheet",
+     "https://docs.google.com/spreadsheets/d/1InUixg8SxBG9a3TpHuBSpj2uEVCcyUcnoZn4xF9OMgQ/edit",
+     "docs.google.com",
+     "個人帳號密碼整理的試算表，需登入 Google。",
+     "Spreadsheet of personal account credentials. Requires Google sign-in.",
+     "Google 試算表", "Google Sheets"),
+    ("實驗室 meeting 簡報", "Lab meeting slides",
+     "https://drive.google.com/drive/folders/1Uns6sUlK_I_xnMAtGI1djibGdCFnG62J",
+     "drive.google.com",
+     "實驗室 meeting 的簡報資料夾，需登入 Google。",
+     "Folder of lab meeting slides. Requires Google sign-in.",
+     "Google 雲端", "Google Drive"),
 ]
 
 # 資料面板：(slot, 中文標題, 英文標題)。slot 對應後端 JSON 的鍵與 dashboard.js 的 SHAPES。
