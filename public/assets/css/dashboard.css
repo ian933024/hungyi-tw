@@ -86,7 +86,7 @@
   --d-dot:       8px;
   --d-bar-h:     56px;
   --d-max:       1200px;
-  --d-tile-min:  240px;
+  --d-tile-h:    150px;
   --d-panel-min: 300px;
   --d-dur:       120ms;
 }
@@ -203,14 +203,15 @@ button { font: inherit; color: inherit; }
 /* ---------- 連結磚 ---------- */
 .d-tiles {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(var(--d-tile-min), 1fr));
-  gap: var(--d-s3);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--d-s4);
   margin: 0; padding: 0; list-style: none;
 }
 .d-tile {
-  display: flex; flex-direction: column; gap: var(--d-s2);
+  display: flex; flex-direction: column; gap: var(--d-s3);
   height: 100%;
-  padding: var(--d-s4);
+  min-height: var(--d-tile-h);
+  padding: var(--d-s5) var(--d-s6);
   background: var(--d-panel);
   border: var(--d-rule) solid var(--d-line);
   border-radius: var(--d-radius);
@@ -220,11 +221,11 @@ button { font: inherit; color: inherit; }
 .d-tile:hover .d-tile__arrow { color: var(--d-accent); }
 
 .d-tile__top { display: flex; align-items: center; gap: var(--d-s2); }
-.d-tile__name { margin: 0; font-size: var(--d-fs-lg); font-weight: 600; line-height: 1.3; }
+.d-tile__name { margin: 0; font-size: var(--d-fs-xl); font-weight: 600; line-height: 1.3; }
 .d-tile__arrow { margin-left: auto; color: var(--d-subtle); transition: color var(--d-dur); }
 .d-tile__desc {
   margin: 0; flex: 1;
-  font-size: var(--d-fs-sm); color: var(--d-muted);
+  font-size: var(--d-fs-md); color: var(--d-muted);
 }
 .d-tile__foot {
   display: flex; align-items: center; gap: var(--d-s2);
@@ -299,6 +300,10 @@ button { font: inherit; color: inherit; }
 .d-foot a:hover { color: var(--d-ink); }
 
 /* ---------- 窄螢幕 ---------- */
+@media (max-width: 900px) {
+  .d-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 @media (max-width: 640px) {
   .d-wrap { padding: 0 var(--d-s4); }
   .d-bar__clock, .d-kbd, .d-section__hint { display: none; }
