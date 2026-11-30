@@ -22,6 +22,10 @@ HTML 已經在 repo 裡，沒有 Python 也能部署。要加 React、Tailwind�
 
 **不要在 Cloudflare 後台直接上傳檔案。** 部署來源是 GitHub，手動上傳會讓兩邊不同步。
 
+**`/dashboard` 不等於有密碼保護。** 它只是 `noindex`，任何知道網址的人都打得開。
+不要在上面放受試者資料、未發表數據或任何不能見光的東西。真的需要的話用
+Cloudflare Access 保護，不要靠「沒人知道網址」。
+
 **不要在網站上放電話號碼。** 使用者的履歷資料裡有，但刻意不公開。
 
 **不要寫出第三人的醫療或障礙資訊。** 教學頁提到一位「有特殊學習需求」的學生，這是刻意
@@ -74,9 +78,11 @@ public/                    ← Cloudflare Pages 的輸出目錄，整個網站
   index.html               首頁
   research/ publications/ teaching/ dev/    內頁
   notes/                   部落格，結構已備好但尚未開放（noindex）
+  dashboard/               私人儀表板，不在導覽列、noindex（見 docs/DASHBOARD.md）
   assets/css/tokens.css    design system 的 token：顏色、字級、間距、圓角
   assets/css/site.css      版面與元件
   assets/js/site.js        語言切換、主題切換、進場過場（非必要，關掉仍完整可讀）
+  assets/js/dashboard.js   儀表板的資料層，API_BASE = null 代表靜態模式
   _headers                 安全標頭與快取規則
   _redirects               轉址規則
 functions/                 Cloudflare Pages Functions（動態層）
@@ -84,6 +90,7 @@ functions/                 Cloudflare Pages Functions（動態層）
 tools/build_pages.py       頁面產生器
 docs/design-system.md      design system 的品牌書：語氣、色彩、排版、動效規範
 docs/TRANSFER.md           換電腦與 GitHub 設定
+docs/DASHBOARD.md          儀表板的 API 合約與接後端的步驟
 wrangler.toml              Cloudflare 設定
 ```
 
@@ -127,6 +134,8 @@ curl -s https://hungyi-tw.net/api/ping        # 應回 {"ok":true,...}
 - Notes 尚未開放，開啟步驟寫在 `public/notes/index.html` 的註解裡
 - 開發頁目前只有兩張卡片，使用者還有 `function_insight`、`school-sign-up`、
   `teacher_exam_memo` 等 repo 可以加進去
+- 儀表板的動態區塊（專案追蹤、近期截止、系統狀態）結構已備好但 hidden，
+  等實驗室電腦的後端接上才會顯示；步驟見 `docs/DASHBOARD.md`
 - repo 裡的 `public/favicon.svg` 曾被加上約 7.8 KB 的 C2PA 來源標記中繼資料，
   本地這份是清乾淨的 217 bytes 版本，push 之後線上也會跟著變乾淨
 

@@ -1,12 +1,16 @@
 # Cloudflare Pages — 回應標頭
 # https://developers.cloudflare.com/pages/configuration/headers/
 
+# connect-src 預先放行 https://api.hungyi-tw.net：那是之後實驗室電腦要透過
+# Cloudflare Tunnel 暴露的後端。現在還沒有東西連過去，但先放行可以省掉將來
+# 一次「為什麼 fetch 被擋」的除錯。dashboard.js 的 API_BASE 設成它即可。
+
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: SAMEORIGIN
   Permissions-Policy: geolocation=(), camera=(), microphone=()
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.hungyi-tw.net; frame-ancestors 'self'; base-uri 'self'; form-action 'self'
 
 # 靜態資源可以長快取；改檔名或加版本參數即可讓使用者拿到新版
 /assets/*

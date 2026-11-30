@@ -13,10 +13,12 @@
 │   ├── teaching/           教學
 │   ├── dev/                開發
 │   ├── notes/              筆記（結構已備好，尚未開放、noindex）
+│   ├── dashboard/          私人儀表板，不在導覽列（noindex）
 │   ├── assets/
 │   │   ├── css/tokens.css  design system 的 token（顏色、字級、間距）
 │   │   ├── css/site.css    版面與元件
-│   │   └── js/site.js      語言切換、主題切換、進場過場（非必要，關掉仍完整可讀）
+│   │   ├── js/site.js      語言切換、主題切換、進場過場（非必要，關掉仍完整可讀）
+│   │   └── js/dashboard.js 儀表板資料層（靜態／接後端的開關）
 │   ├── _headers            安全標頭與快取規則
 │   ├── _redirects          轉址規則
 │   ├── robots.txt
@@ -27,6 +29,7 @@
 ├── CLAUDE.md               ← 給 Claude Code 接手時先讀
 ├── docs/
 │   ├── TRANSFER.md         換到另一台電腦、GitHub 認證設定
+│   ├── DASHBOARD.md        /dashboard 的 API 合約與接後端步驟
 │   └── design-system.md    品牌書：語氣、色彩、排版、動效規範
 └── wrangler.toml
 ```

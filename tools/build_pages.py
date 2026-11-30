@@ -11,7 +11,7 @@
 import os, io, hashlib
 
 SITE = "https://hungyi-tw.net"
-UPDATED = "2026.09.21"
+UPDATED = "2026.11.30"
 MAIL_DISPLAY = "ian933024 [at] gmail.com"
 MAIL_HREF = "mailto:ian933024@gmail.com"
 GITHUB = "https://github.com/ian933024"
@@ -553,3 +553,99 @@ notes = head(
 
 write("public/notes/index.html", notes)
 print("done")
+
+# ==========================================================================
+# Dashboard（私人儀表板）
+#
+# 刻意不放進 NAV、head() 帶 noindex、robots.txt 也擋掉：這是給自己用的頁面，
+# 不該出現在學術門面的導覽列或搜尋結果裡。網址直接打 /dashboard 即可。
+#
+# 現在是純靜態的連結啟動器。未來接上實驗室電腦的後端（Cloudflare Tunnel →
+# api.hungyi-tw.net）之後，下面那些 hidden 的區塊會由 assets/js/dashboard.js
+# 填上資料並顯示出來；後端該回傳什麼格式寫在 docs/DASHBOARD.md。
+# ==========================================================================
+
+def link_card(title_zh, title_en, href, host, desc_zh, desc_en, tag_zh="", tag_en=""):
+    """整張卡片都是連結的啟動器卡。"""
+    external = not href.startswith("https://hungyi-tw.net")
+    attrs = ' target="_blank" rel="noopener"' if external else ''
+    tag = ''
+    if tag_zh:
+        tag = '<span class="tag tag--accent">' + t(tag_zh, tag_en) + '</span>'
+    return ('        <a class="card card--link" href="' + href + '"' + attrs + '>\n'
+            '          <div class="card__top">\n'
+            '            <h3 class="card__title h2">' + t(title_zh, title_en) + '</h3>\n'
+            '            ' + tag + '\n'
+            '          </div>\n'
+            '          <p class="card__desc body-sm">' + t(desc_zh, desc_en) + '</p>\n'
+            '          <p class="card__stats mono-sm"><span>' + host + '</span></p>\n'
+            '        </a>')
+
+
+def link_cards(items):
+    return '        <div class="card-grid">\n' + "\n".join(link_card(*i) for i in items) + "\n        </div>"
+
+
+# 要加新連結就改這個清單，然後重跑產生器。
+DASH_LINKS = [
+    ("個人網站", "Personal site", "https://hungyi-tw.net/", "hungyi-tw.net",
+     "這個站本身。研究、發表、教學與開發的公開門面。",
+     "This site. The public front for research, presentations, teaching and builds.", "", ""),
+    ("專案管理", "Project management", "https://projects.hungyi-tw.net/", "projects.hungyi-tw.net",
+     "自架的專案與任務追蹤。",
+     "Self-hosted project and task tracking.", "自架", "Self-hosted"),
+    ("履歷系統", "CV builder", "https://foliowl.hungyi-tw.net/", "foliowl.hungyi-tw.net",
+     "foliowl：版本化的經歷庫與學術履歷產生器。這個網站的內容就是從它匯出的。",
+     "foliowl: a versioned experience archive and academic CV builder. This site&#39;s content was exported from it.",
+     "自架", "Self-hosted"),
+    ("貓頭鷹教檢", "Owl Teacher Exam", "https://ian933024.github.io/teacher_exam/notes/#/",
+     "ian933024.github.io",
+     "教師資格考的筆記與複習工具。",
+     "Notes and revision tool for the teacher certification exam.", "", ""),
+]
+
+
+def pending_section(slot, kicker, title_zh, title_en):
+    """預留給後端的區塊：靜態時 hidden，dashboard.js 拿到資料才顯示。"""
+    return ('    <section class="section wrap wrap--wide" data-dash-section="' + slot + '" hidden>\n'
+            '      <p class="section__kicker label">' + kicker + '</p>\n'
+            '      <div class="section__row">\n'
+            '        ' + tb('h2', 'section__title h1', title_zh, title_en) + '\n'
+            '      </div>\n'
+            '      <div class="section__body">\n'
+            '        <ul class="entry-list" data-dash-slot="' + slot + '"></ul>\n'
+            '      </div>\n'
+            '    </section>\n')
+
+
+dashboard = head(
+    "儀表板 — 余竑毅", "Dashboard — Hung-Yi Yu",
+    "個人儀表板：工具與服務的入口。", "Personal dashboard: entry points to tools and services.",
+    "/dashboard/", noindex=True,
+) + header(None) + page_head_block(
+    "DASHBOARD", "儀表板", "Dashboard",
+    "自己用的入口頁，不在導覽列裡，也不開放搜尋引擎收錄。",
+    "A private landing page for my own use. Not in the navigation, and not indexed.",
+).replace('    </div>\n', ''
+    '      <p class="dash-status caption">\n'
+    '        <span class="dash-status__dot" data-dash-dot data-state="static" aria-hidden="true"></span>\n'
+    '        <span data-dash-text>' + t('靜態模式 · 尚未接上後端',
+                                        'Static mode · backend not connected') + '</span>\n'
+    '      </p>\n'
+    '    </div>\n', 1) + section(
+    "SERVICES", "工具與服務", "Tools and Services",
+    link_cards(DASH_LINKS),
+) + pending_section(
+    "projects", "TRACKING", "專案追蹤", "Project Tracking"
+) + pending_section(
+    "deadlines", "DEADLINES", "近期截止", "Upcoming Deadlines"
+) + pending_section(
+    "services", "STATUS", "系統狀態", "System Status"
+) + FOOTER
+
+dashboard = dashboard.replace(
+    '  <script src="' + asset('/assets/js/site.js') + '" defer></script>\n',
+    '  <script src="' + asset('/assets/js/site.js') + '" defer></script>\n'
+    '  <script src="' + asset('/assets/js/dashboard.js') + '" defer></script>\n', 1)
+
+write("public/dashboard/index.html", dashboard)

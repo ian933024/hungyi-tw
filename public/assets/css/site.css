@@ -337,3 +337,23 @@ a.pub-list__title:hover { color: var(--accent-hover); }
 
 .lang-toggle { /* 與 theme-toggle 同一組樣式，見 .theme-toggle */ }
 .lang-toggle[data-lang-label="zh"] { letter-spacing: 0; } /* 中文不套用 label 的字距 */
+
+/* ---------- Dashboard ----------
+   私人儀表板 /dashboard。靜態時只有連結啟動器；接上實驗室後端後，
+   dashboard.js 會把 [hidden] 的區塊填上資料並顯示出來。 */
+.dash-status {
+  display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap;
+  margin: var(--space-4) 0 0; color: var(--ink-subtle);
+}
+.dash-status__dot {
+  display: inline-block; width: 6px; height: 6px; border-radius: var(--radius-pill);
+  background: var(--line-strong); flex: none;
+}
+.dash-status__dot[data-state="live"]  { background: var(--accent); }
+.dash-status__dot[data-state="error"] { background: var(--highlight); }
+
+/* 整張卡片都是連結的版本（啟動器用） */
+a.card--link { text-decoration: none; color: inherit; }
+a.card--link:hover { border-color: var(--line-strong); }
+a.card--link:hover .card__title { color: var(--accent-hover); }
+a.card--link .card__title { transition: color var(--dur-hover) ease-out; }
