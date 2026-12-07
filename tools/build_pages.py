@@ -599,6 +599,10 @@ DASH_LINKS = [
      "實驗室 meeting 的簡報資料夾，需登入 Google。",
      "Folder of lab meeting slides. Requires Google sign-in.",
      "Google 雲端", "Google Drive"),
+    ("農園管理", "Garden", "https://garden.hungyi-tw.net/", "garden.hungyi-tw.net",
+     "農園的管理系統，需登入。",
+     "Garden management system. Sign-in required.",
+     "自架", "Self-hosted"),
 ]
 
 # 資料面板：(slot, 中文標題, 英文標題)。slot 對應後端 JSON 的鍵與 dashboard.js 的 SHAPES。
