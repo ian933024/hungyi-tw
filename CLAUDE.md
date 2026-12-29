@@ -83,7 +83,7 @@ public/                    ← Cloudflare Pages 的輸出目錄，整個網站
   assets/css/site.css      版面與元件
   assets/js/site.js        語言切換、主題切換、進場過場（非必要，關掉仍完整可讀）
   assets/css/dashboard.css 儀表板專用樣式（自己的 --d-* 變數、全黑體，不吃 tokens.css）
-  assets/js/dashboard.js   儀表板的切換、時鐘、快捷鍵與資料層，API_BASE = null 代表靜態模式
+  assets/js/dashboard.js   儀表板的切換、時鐘與資料層，API_BASE = null 代表靜態模式
   _headers                 安全標頭與快取規則
   _redirects               轉址規則
 functions/                 Cloudflare Pages Functions（動態層）

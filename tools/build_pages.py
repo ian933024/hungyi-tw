@@ -568,7 +568,7 @@ print("done")
 # 後端該回傳什麼格式寫在 docs/DASHBOARD.md。
 # ==========================================================================
 
-# 要加新連結就改這個清單，然後重跑產生器。前九個會依序對應鍵盤 1–9。
+# 要加新連結就改這個清單，然後重跑產生器。
 # 欄位：中文名稱, 英文名稱, 網址, 顯示的網域, 中文說明, 英文說明, 標籤中文, 標籤英文
 DASH_LINKS = [
     ("個人網站", "Personal site", "https://hungyi-tw.net/", "hungyi-tw.net",
@@ -585,7 +585,11 @@ DASH_LINKS = [
      "ian933024.github.io",
      "教師資格考的筆記與複習工具。",
      "Notes and revision tool for the teacher certification exam.", "", ""),
-    # 下面兩個是 Google 上的私人檔案：網址會跟著公開 repo 曝光，安全完全靠 Google 的
+    ("農園管理", "Garden", "https://garden.hungyi-tw.net/", "garden.hungyi-tw.net",
+     "農園的管理系統，需登入。",
+     "Garden management system. Sign-in required.",
+     "自架", "Self-hosted"),
+    # 以下都是 Google 上的私人檔案：網址會跟著公開 repo 曝光，安全完全靠 Google 的
     # 共用設定。務必維持「限制存取」，不要改成「知道連結的任何人」。
     ("密碼本", "Password sheet",
      "https://docs.google.com/spreadsheets/d/1InUixg8SxBG9a3TpHuBSpj2uEVCcyUcnoZn4xF9OMgQ/edit",
@@ -599,10 +603,18 @@ DASH_LINKS = [
      "實驗室 meeting 的簡報資料夾，需登入 Google。",
      "Folder of lab meeting slides. Requires Google sign-in.",
      "Google 雲端", "Google Drive"),
-    ("農園管理", "Garden", "https://garden.hungyi-tw.net/", "garden.hungyi-tw.net",
-     "農園的管理系統，需登入。",
-     "Garden management system. Sign-in required.",
-     "自架", "Self-hosted"),
+    ("個人資產統計", "Personal assets",
+     "https://docs.google.com/spreadsheets/d/165ejiYBaud9thtQy3Ik8x67ln7EKzKsWmmSlHnjG954/edit",
+     "docs.google.com",
+     "個人資產的統計試算表，需登入 Google。",
+     "Spreadsheet tracking personal assets. Requires Google sign-in.",
+     "Google 試算表", "Google Sheets"),
+    ("交大報銷記錄表", "NYCU reimbursements",
+     "https://docs.google.com/spreadsheets/d/1geOx7MB7JZ5WzYLzpiELC8g3_DRjtCYGHvRCPE8Vs5k/edit",
+     "docs.google.com",
+     "交大報銷項目的記錄試算表。",
+     "Spreadsheet of NYCU reimbursement records.",
+     "Google 試算表", "Google Sheets"),
 ]
 
 # 資料面板：(slot, 中文標題, 英文標題)。slot 對應後端 JSON 的鍵與 dashboard.js 的 SHAPES。
@@ -628,20 +640,19 @@ DASH_BOOT = """<script>
   </script>"""
 
 
-def dash_tile(i, item):
+def dash_tile(item):
     title_zh, title_en, href, host, desc_zh, desc_en, tag_zh, tag_en = item
     external = not href.startswith(SITE)
     attrs = ' target="_blank" rel="noopener"' if external else ''
     chip = ('<span class="d-chip">' + t(tag_zh, tag_en) + '</span>') if tag_zh else ''
-    kbd = ('<span class="d-kbd mono" aria-hidden="true">' + str(i + 1) + '</span>') if i < 9 else ''
-    return ('          <li><a class="d-tile" href="' + href + '"' + attrs + ' data-dash-link>\n'
+    return ('          <li><a class="d-tile" href="' + href + '"' + attrs + '>\n'
             '            <span class="d-tile__top">\n'
             '              <span class="d-tile__name">' + t(title_zh, title_en) + '</span>\n'
             '              ' + chip + '\n'
             '              <span class="d-tile__arrow" aria-hidden="true">↗</span>\n'
             '            </span>\n'
             '            <span class="d-tile__desc">' + t(desc_zh, desc_en) + '</span>\n'
-            '            <span class="d-tile__foot mono"><span class="d-tile__host">' + host + '</span>' + kbd + '</span>\n'
+            '            <span class="d-tile__foot mono"><span class="d-tile__host">' + host + '</span></span>\n'
             '          </a></li>')
 
 
@@ -696,10 +707,9 @@ dashboard = (
     '      <div class="d-section__head">\n'
     '        <h2 class="d-section__title" id="s-links">' + t('工具與服務', 'Tools and services') + '</h2>\n'
     '        <span class="d-count mono">' + str(len(DASH_LINKS)) + '</span>\n'
-    '        <span class="d-section__hint">' + t('按數字鍵直接開啟', 'Press a number key to open') + '</span>\n'
     '      </div>\n'
     '      <ul class="d-tiles">\n'
-    + "\n".join(dash_tile(i, x) for i, x in enumerate(DASH_LINKS)) + '\n'
+    + "\n".join(dash_tile(x) for x in DASH_LINKS) + '\n'
     '      </ul>\n'
     '    </section>\n\n'
     '    <section class="d-section" aria-labelledby="s-data">\n'

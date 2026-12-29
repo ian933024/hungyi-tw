@@ -198,7 +198,6 @@ button { font: inherit; color: inherit; }
   color: var(--d-muted);
 }
 .d-count { color: var(--d-subtle); }
-.d-section__hint { margin-left: auto; color: var(--d-subtle); font-size: var(--d-fs-xs); }
 
 /* ---------- 連結磚 ---------- */
 .d-tiles {
@@ -232,15 +231,6 @@ button { font: inherit; color: inherit; }
   color: var(--d-subtle);
 }
 .d-tile__host { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-
-.d-kbd {
-  margin-left: auto; flex: none;
-  min-width: 20px; padding: 0 var(--d-s1);
-  border: var(--d-rule) solid var(--d-line);
-  border-radius: var(--d-radius-sm);
-  text-align: center; line-height: 18px;
-  color: var(--d-subtle);
-}
 
 .d-chip {
   display: inline-block;
@@ -306,7 +296,7 @@ button { font: inherit; color: inherit; }
 
 @media (max-width: 640px) {
   .d-wrap { padding: 0 var(--d-s4); }
-  .d-bar__clock, .d-kbd, .d-section__hint { display: none; }
+  .d-bar__clock { display: none; }
   .d-bar__inner { gap: var(--d-s2); }
   .d-tiles { grid-template-columns: 1fr; }
   .d-panels { grid-template-columns: 1fr; }

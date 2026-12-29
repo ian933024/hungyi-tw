@@ -81,20 +81,6 @@
   syncTheme();
   setInterval(tick, 30000);
 
-  /* ---------- 數字鍵 1–9 開啟對應連結 ---------- */
-  var links = document.querySelectorAll('[data-dash-link]');
-  document.addEventListener('keydown', function (e) {
-    if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey || e.isComposing) return;
-    var tag = (e.target && e.target.tagName) || '';
-    if (/^(INPUT|TEXTAREA|SELECT)$/.test(tag) || (e.target && e.target.isContentEditable)) return;
-    if (!/^[1-9]$/.test(e.key)) return;
-    var a = links[Number(e.key) - 1];
-    if (!a) return;
-    e.preventDefault();
-    if (a.target === '_blank') window.open(a.href, '_blank', 'noopener');
-    else window.location.href = a.href;
-  });
-
   /* ---------- 狀態膠囊 ---------- */
   var statusDot  = document.querySelector('[data-dash-dot]');
   var statusText = document.querySelector('[data-dash-text]');
