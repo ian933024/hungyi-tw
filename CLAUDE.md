@@ -39,10 +39,13 @@ Cloudflare Access 保護，不要靠「沒人知道網址」。
 
 ### 1. 改了 `assets/` 底下的 CSS 或 JS，一定要重跑產生器
 
-`public/_headers` 給 `/assets/*` 設了一年期 `immutable` 快取。HTML 引用這些檔案時會帶
+`public/_headers` 給 `/assets/*` 設了五分鐘快取，到期要重新確認。HTML 引用這些檔案時會帶
 內容雜湊當版本號（`site.css?v=b0ab0391`），由 `tools/build_pages.py` 的 `asset()` 自動
-計算。**如果改了 CSS/JS 卻沒重跑產生器，網址不變，回訪者的瀏覽器會繼續用快取裡的舊版，
-改動等於沒生效。** 這個坑已經踩過一次（雙語樣式沒套用）。
+計算。**如果改了 CSS/JS 卻沒重跑產生器，網址不變，回訪者會有幾分鐘是新 HTML 配舊樣式。**
+這個坑已經踩過一次（雙語樣式沒套用）。
+
+不要改回一年期 `immutable`：部署切換的瞬間，Cloudflare 節點可能把舊檔存到新版本號底下，
+長快取會讓它一直留著（2026-12-29 發生過）。
 
 ```bash
 python3 tools/build_pages.py

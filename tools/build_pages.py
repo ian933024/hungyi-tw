@@ -30,8 +30,8 @@ NAV = [
 def asset(path):
     """把 /assets/... 加上內容雜湊當版本號。
 
-    _headers 給 /assets/* 一年期 immutable 快取，所以檔名（含查詢字串）必須隨內容改變，
-    否則舊訪客的瀏覽器會一直用快取裡的舊版 CSS/JS。雜湊由檔案內容算出，改了就會自動換，
+    _headers 給 /assets/* 五分鐘快取，所以檔名（含查詢字串）必須隨內容改變，
+    否則回訪者會有幾分鐘是新 HTML 配舊的 CSS/JS。雜湊由檔案內容算出，改了就會自動換，
     不會有忘記手動 bump 版本的問題。"""
     local = os.path.join("public", path.lstrip("/"))
     with open(local, "rb") as f:

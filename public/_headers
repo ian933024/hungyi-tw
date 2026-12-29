@@ -12,9 +12,10 @@
   Permissions-Policy: geolocation=(), camera=(), microphone=()
   Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.hungyi-tw.net; frame-ancestors 'self'; base-uri 'self'; form-action 'self'
 
-# 靜態資源可以長快取；改檔名或加版本參數即可讓使用者拿到新版
+# 刻意不用一年期 immutable：部署切換的瞬間，Cloudflare 節點可能把舊檔存到新版本號底下，
+# 長快取會讓它一直留著。五分鐘後重新確認，沒變只回 304，存錯也會自己恢復。
 /assets/*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=300, must-revalidate
 
 /favicon.svg
   Cache-Control: public, max-age=604800
