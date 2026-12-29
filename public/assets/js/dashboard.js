@@ -81,7 +81,7 @@
   syncTheme();
   setInterval(tick, 30000);
 
-  /* ---------- 狀態膠囊 ---------- */
+  /* ---------- 狀態膠囊（靜態模式／已連線／沒回應） ---------- */
   var statusDot  = document.querySelector('[data-dash-dot]');
   var statusText = document.querySelector('[data-dash-text]');
   function setStatus(state, zh, en) {
