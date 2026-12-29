@@ -17,7 +17,7 @@ JavaScript 也完整可用。
 | 網址 | <https://hungyi-tw.net/dashboard> （`/dash` 會轉過去） |
 | 導覽列 | 不放。這是私人頁面，不該出現在學術門面的導覽裡 |
 | 搜尋引擎 | `noindex, nofollow` ＋ `robots.txt` 的 `Disallow: /dashboard/` |
-| 內容 | 連結磚寫在 `tools/build_pages.py` 的 `DASH_LINKS`；三個資料面板寫在 `DASH_PANELS` |
+| 內容 | 連結磚寫在 `tools/build_pages.py` 的 `DASH_LINKS`（每筆開頭是 icon 名稱與色調，圖在 `DASH_ICONS`，顏色在 `dashboard.css` 的 `--d-i-*`）；三個資料面板寫在 `DASH_PANELS` |
 | 資料層 | `public/assets/js/dashboard.js`，`API_BASE = null` 代表靜態模式 |
 
 頂列有一個狀態膠囊：灰點是靜態模式、綠點是已連上後端、橘點是後端沒回應。

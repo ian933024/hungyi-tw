@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600&amp;display=swap">
-  <link rel="stylesheet" href="/assets/css/dashboard.css?v=5ea46b86">
+  <link rel="stylesheet" href="/assets/css/dashboard.css?v=ff733bcc">
   <script>
     /* 在畫面繪製前套用語言與主題，避免閃一下。偏好與個人網站共用同一組 localStorage 鍵。 */
     (function () {
@@ -54,85 +54,103 @@
       </div>
       <ul class="d-tiles">
           <li><a class="d-tile" href="https://hungyi-tw.net/">
+            <span class="d-icon" data-tone="blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M3.6 9h16.8"/><path d="M3.6 15h16.8"/><path d="M11.5 3a17 17 0 0 0 0 18"/><path d="M12.5 3a17 17 0 0 1 0 18"/></svg></span>
+            <span class="d-tile__body">
             <span class="d-tile__top">
               <span class="d-tile__name"><span class="i18n-zh">個人網站</span><span class="i18n-en">Personal site</span></span>
-              
               <span class="d-tile__arrow" aria-hidden="true">↗</span>
             </span>
             <span class="d-tile__desc"><span class="i18n-zh">研究、發表、教學與開發的公開門面。</span><span class="i18n-en">The public front for research, presentations, teaching and builds.</span></span>
             <span class="d-tile__foot mono"><span class="d-tile__host">hungyi-tw.net</span></span>
+            </span>
           </a></li>
           <li><a class="d-tile" href="https://projects.hungyi-tw.net/" target="_blank" rel="noopener">
+            <span class="d-icon" data-tone="violet" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l6 0"/><path d="M14 4l6 0"/><path d="M4 8m0 2a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2z"/><path d="M14 8m0 2a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2z"/></svg></span>
+            <span class="d-tile__body">
             <span class="d-tile__top">
               <span class="d-tile__name"><span class="i18n-zh">專案管理</span><span class="i18n-en">Projects</span></span>
-              <span class="d-chip"><span class="i18n-zh">自架</span><span class="i18n-en">Self-hosted</span></span>
               <span class="d-tile__arrow" aria-hidden="true">↗</span>
             </span>
             <span class="d-tile__desc"><span class="i18n-zh">自架的專案與任務追蹤。</span><span class="i18n-en">Self-hosted project and task tracking.</span></span>
-            <span class="d-tile__foot mono"><span class="d-tile__host">projects.hungyi-tw.net</span></span>
+            <span class="d-tile__foot mono"><span class="d-tile__host">projects.hungyi-tw.net</span><span class="d-chip"><span class="i18n-zh">自架</span><span class="i18n-en">Self-hosted</span></span></span>
+            </span>
           </a></li>
           <li><a class="d-tile" href="https://foliowl.hungyi-tw.net/" target="_blank" rel="noopener">
+            <span class="d-icon" data-tone="teal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M7 12h3v4h-3z"/><path d="M10 6h-6a1 1 0 0 0 -1 1v12a1 1 0 0 0 1 1h16a1 1 0 0 0 1 -1v-12a1 1 0 0 0 -1 -1h-6"/><path d="M10 3m0 1a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v3a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1z"/><path d="M14 16h2"/><path d="M14 12h4"/></svg></span>
+            <span class="d-tile__body">
             <span class="d-tile__top">
               <span class="d-tile__name"><span class="i18n-zh">履歷系統</span><span class="i18n-en">CV builder</span></span>
-              <span class="d-chip"><span class="i18n-zh">自架</span><span class="i18n-en">Self-hosted</span></span>
               <span class="d-tile__arrow" aria-hidden="true">↗</span>
             </span>
             <span class="d-tile__desc"><span class="i18n-zh">foliowl：版本化的經歷庫與學術履歷產生器。</span><span class="i18n-en">foliowl: a versioned experience archive and academic CV builder.</span></span>
-            <span class="d-tile__foot mono"><span class="d-tile__host">foliowl.hungyi-tw.net</span></span>
+            <span class="d-tile__foot mono"><span class="d-tile__host">foliowl.hungyi-tw.net</span><span class="d-chip"><span class="i18n-zh">自架</span><span class="i18n-en">Self-hosted</span></span></span>
+            </span>
           </a></li>
           <li><a class="d-tile" href="https://ian933024.github.io/teacher_exam/notes/#/" target="_blank" rel="noopener">
+            <span class="d-icon" data-tone="orange" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9l-10 -4l-10 4l10 4l10 -4v6"/><path d="M6 10.6v5.4a6 3 0 0 0 12 0v-5.4"/></svg></span>
+            <span class="d-tile__body">
             <span class="d-tile__top">
               <span class="d-tile__name"><span class="i18n-zh">貓頭鷹教檢</span><span class="i18n-en">Owl Teacher Exam</span></span>
-              
               <span class="d-tile__arrow" aria-hidden="true">↗</span>
             </span>
             <span class="d-tile__desc"><span class="i18n-zh">教師資格考的筆記與複習工具。</span><span class="i18n-en">Notes and revision tool for the teacher certification exam.</span></span>
             <span class="d-tile__foot mono"><span class="d-tile__host">ian933024.github.io</span></span>
+            </span>
           </a></li>
           <li><a class="d-tile" href="https://garden.hungyi-tw.net/" target="_blank" rel="noopener">
+            <span class="d-icon" data-tone="green" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a10 10 0 1 0 20 0"/><path d="M12 19a10 10 0 0 1 10 -10"/><path d="M2 9a10 10 0 0 1 10 10"/><path d="M12 4a9.7 9.7 0 0 1 2.99 7.5"/><path d="M9.01 11.5a9.7 9.7 0 0 1 2.99 -7.5"/></svg></span>
+            <span class="d-tile__body">
             <span class="d-tile__top">
               <span class="d-tile__name"><span class="i18n-zh">農園管理</span><span class="i18n-en">Garden</span></span>
-              <span class="d-chip"><span class="i18n-zh">自架</span><span class="i18n-en">Self-hosted</span></span>
               <span class="d-tile__arrow" aria-hidden="true">↗</span>
             </span>
             <span class="d-tile__desc"><span class="i18n-zh">農園的管理系統，需登入。</span><span class="i18n-en">Garden management system. Sign-in required.</span></span>
-            <span class="d-tile__foot mono"><span class="d-tile__host">garden.hungyi-tw.net</span></span>
+            <span class="d-tile__foot mono"><span class="d-tile__host">garden.hungyi-tw.net</span><span class="d-chip"><span class="i18n-zh">自架</span><span class="i18n-en">Self-hosted</span></span></span>
+            </span>
           </a></li>
           <li><a class="d-tile" href="https://docs.google.com/spreadsheets/d/1InUixg8SxBG9a3TpHuBSpj2uEVCcyUcnoZn4xF9OMgQ/edit" target="_blank" rel="noopener">
+            <span class="d-icon" data-tone="red" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M16.555 3.843l3.602 3.602a2.877 2.877 0 0 1 0 4.069l-2.643 2.643a2.877 2.877 0 0 1 -4.069 0l-.301 -.301l-6.558 6.558a2 2 0 0 1 -1.239 .578l-.175 .008h-1.172a1 1 0 0 1 -.993 -.883l-.007 -.117v-1.172a2 2 0 0 1 .467 -1.284l.119 -.13l.414 -.414h2v-2h2v-2l2.144 -2.144l-.301 -.301a2.877 2.877 0 0 1 0 -4.069l2.643 -2.643a2.877 2.877 0 0 1 4.069 0z"/><path d="M15 9h.01"/></svg></span>
+            <span class="d-tile__body">
             <span class="d-tile__top">
               <span class="d-tile__name"><span class="i18n-zh">密碼本</span><span class="i18n-en">Password sheet</span></span>
-              <span class="d-chip"><span class="i18n-zh">Google 試算表</span><span class="i18n-en">Google Sheets</span></span>
               <span class="d-tile__arrow" aria-hidden="true">↗</span>
             </span>
             <span class="d-tile__desc"><span class="i18n-zh">個人帳號密碼整理的試算表，需登入 Google。</span><span class="i18n-en">Spreadsheet of personal account credentials. Requires Google sign-in.</span></span>
-            <span class="d-tile__foot mono"><span class="d-tile__host">docs.google.com</span></span>
+            <span class="d-tile__foot mono"><span class="d-tile__host">docs.google.com</span><span class="d-chip"><span class="i18n-zh">Google 試算表</span><span class="i18n-en">Google Sheets</span></span></span>
+            </span>
           </a></li>
           <li><a class="d-tile" href="https://drive.google.com/drive/folders/1Uns6sUlK_I_xnMAtGI1djibGdCFnG62J" target="_blank" rel="noopener">
+            <span class="d-icon" data-tone="pink" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4l18 0"/><path d="M4 4v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-10"/><path d="M12 16l0 4"/><path d="M9 20l6 0"/><path d="M8 12l3 -3l2 2l3 -3"/></svg></span>
+            <span class="d-tile__body">
             <span class="d-tile__top">
               <span class="d-tile__name"><span class="i18n-zh">實驗室 meeting 簡報</span><span class="i18n-en">Lab meeting slides</span></span>
-              <span class="d-chip"><span class="i18n-zh">Google 雲端</span><span class="i18n-en">Google Drive</span></span>
               <span class="d-tile__arrow" aria-hidden="true">↗</span>
             </span>
             <span class="d-tile__desc"><span class="i18n-zh">實驗室 meeting 的簡報資料夾，需登入 Google。</span><span class="i18n-en">Folder of lab meeting slides. Requires Google sign-in.</span></span>
-            <span class="d-tile__foot mono"><span class="d-tile__host">drive.google.com</span></span>
+            <span class="d-tile__foot mono"><span class="d-tile__host">drive.google.com</span><span class="d-chip"><span class="i18n-zh">Google 雲端</span><span class="i18n-en">Google Drive</span></span></span>
+            </span>
           </a></li>
           <li><a class="d-tile" href="https://docs.google.com/spreadsheets/d/165ejiYBaud9thtQy3Ik8x67ln7EKzKsWmmSlHnjG954/edit" target="_blank" rel="noopener">
+            <span class="d-icon" data-tone="gold" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.2a9 9 0 1 0 10.8 10.8a1 1 0 0 0 -1 -1h-6.8a2 2 0 0 1 -2 -2v-7a.9 .9 0 0 0 -1 -.8"/><path d="M15 3.5a9 9 0 0 1 5.5 5.5h-4.5a1 1 0 0 1 -1 -1v-4.5"/></svg></span>
+            <span class="d-tile__body">
             <span class="d-tile__top">
               <span class="d-tile__name"><span class="i18n-zh">個人資產統計</span><span class="i18n-en">Personal assets</span></span>
-              <span class="d-chip"><span class="i18n-zh">Google 試算表</span><span class="i18n-en">Google Sheets</span></span>
               <span class="d-tile__arrow" aria-hidden="true">↗</span>
             </span>
             <span class="d-tile__desc"><span class="i18n-zh">個人資產的統計試算表，需登入 Google。</span><span class="i18n-en">Spreadsheet tracking personal assets. Requires Google sign-in.</span></span>
-            <span class="d-tile__foot mono"><span class="d-tile__host">docs.google.com</span></span>
+            <span class="d-tile__foot mono"><span class="d-tile__host">docs.google.com</span><span class="d-chip"><span class="i18n-zh">Google 試算表</span><span class="i18n-en">Google Sheets</span></span></span>
+            </span>
           </a></li>
           <li><a class="d-tile" href="https://docs.google.com/spreadsheets/d/1geOx7MB7JZ5WzYLzpiELC8g3_DRjtCYGHvRCPE8Vs5k/edit" target="_blank" rel="noopener">
+            <span class="d-icon" data-tone="blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16l-3 -2l-2 2l-2 -2l-2 2l-2 -2l-3 2m4 -14h6m-6 4h6m-2 4h2"/></svg></span>
+            <span class="d-tile__body">
             <span class="d-tile__top">
               <span class="d-tile__name"><span class="i18n-zh">交大報銷記錄表</span><span class="i18n-en">NYCU reimbursements</span></span>
-              <span class="d-chip"><span class="i18n-zh">Google 試算表</span><span class="i18n-en">Google Sheets</span></span>
               <span class="d-tile__arrow" aria-hidden="true">↗</span>
             </span>
             <span class="d-tile__desc"><span class="i18n-zh">交大報銷項目的記錄試算表。</span><span class="i18n-en">Spreadsheet of NYCU reimbursement records.</span></span>
-            <span class="d-tile__foot mono"><span class="d-tile__host">docs.google.com</span></span>
+            <span class="d-tile__foot mono"><span class="d-tile__host">docs.google.com</span><span class="d-chip"><span class="i18n-zh">Google 試算表</span><span class="i18n-en">Google Sheets</span></span></span>
+            </span>
           </a></li>
       </ul>
     </section>

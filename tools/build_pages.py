@@ -568,48 +568,103 @@ print("done")
 # 後端該回傳什麼格式寫在 docs/DASHBOARD.md。
 # ==========================================================================
 
+# 連結磚的 icon：Tabler Icons 3.31.0 outline（MIT，https://tabler.io/icons），24×24 線條圖。
+# 只抄需要的路徑進來，不裝套件、不連外部網站。要加新的就從那裡複製 <path> 的 d。
+DASH_ICONS = {
+    "world": [
+        "M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0",
+        "M3.6 9h16.8",
+        "M3.6 15h16.8",
+        "M11.5 3a17 17 0 0 0 0 18",
+        "M12.5 3a17 17 0 0 1 0 18",
+    ],
+    "layout-kanban": [
+        "M4 4l6 0",
+        "M14 4l6 0",
+        "M4 8m0 2a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2z",
+        "M14 8m0 2a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2z",
+    ],
+    "id-badge-2": [
+        "M7 12h3v4h-3z",
+        "M10 6h-6a1 1 0 0 0 -1 1v12a1 1 0 0 0 1 1h16a1 1 0 0 0 1 -1v-12a1 1 0 0 0 -1 -1h-6",
+        "M10 3m0 1a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v3a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1z",
+        "M14 16h2",
+        "M14 12h4",
+    ],
+    "school": [
+        "M22 9l-10 -4l-10 4l10 4l10 -4v6",
+        "M6 10.6v5.4a6 3 0 0 0 12 0v-5.4",
+    ],
+    "plant-2": [
+        "M2 9a10 10 0 1 0 20 0",
+        "M12 19a10 10 0 0 1 10 -10",
+        "M2 9a10 10 0 0 1 10 10",
+        "M12 4a9.7 9.7 0 0 1 2.99 7.5",
+        "M9.01 11.5a9.7 9.7 0 0 1 2.99 -7.5",
+    ],
+    "key": [
+        "M16.555 3.843l3.602 3.602a2.877 2.877 0 0 1 0 4.069l-2.643 2.643a2.877 2.877 0 0 1 -4.069 0l-.301 -.301l-6.558 6.558a2 2 0 0 1 -1.239 .578l-.175 .008h-1.172a1 1 0 0 1 -.993 -.883l-.007 -.117v-1.172a2 2 0 0 1 .467 -1.284l.119 -.13l.414 -.414h2v-2h2v-2l2.144 -2.144l-.301 -.301a2.877 2.877 0 0 1 0 -4.069l2.643 -2.643a2.877 2.877 0 0 1 4.069 0z",
+        "M15 9h.01",
+    ],
+    "presentation": [
+        "M3 4l18 0",
+        "M4 4v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-10",
+        "M12 16l0 4",
+        "M9 20l6 0",
+        "M8 12l3 -3l2 2l3 -3",
+    ],
+    "chart-pie": [
+        "M10 3.2a9 9 0 1 0 10.8 10.8a1 1 0 0 0 -1 -1h-6.8a2 2 0 0 1 -2 -2v-7a.9 .9 0 0 0 -1 -.8",
+        "M15 3.5a9 9 0 0 1 5.5 5.5h-4.5a1 1 0 0 1 -1 -1v-4.5",
+    ],
+    "receipt": [
+        "M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16l-3 -2l-2 2l-2 -2l-2 2l-2 -2l-3 2m4 -14h6m-6 4h6m-2 4h2",
+    ],
+}
+
+
 # 要加新連結就改這個清單，然後重跑產生器。
 # 欄位：中文名稱, 英文名稱, 網址, 顯示的網域, 中文說明, 英文說明, 標籤中文, 標籤英文
 DASH_LINKS = [
-    ("個人網站", "Personal site", "https://hungyi-tw.net/", "hungyi-tw.net",
+    ("world", "blue", "個人網站", "Personal site", "https://hungyi-tw.net/", "hungyi-tw.net",
      "研究、發表、教學與開發的公開門面。",
      "The public front for research, presentations, teaching and builds.", "", ""),
-    ("專案管理", "Projects", "https://projects.hungyi-tw.net/", "projects.hungyi-tw.net",
+    ("layout-kanban", "violet", "專案管理", "Projects", "https://projects.hungyi-tw.net/", "projects.hungyi-tw.net",
      "自架的專案與任務追蹤。",
      "Self-hosted project and task tracking.", "自架", "Self-hosted"),
-    ("履歷系統", "CV builder", "https://foliowl.hungyi-tw.net/", "foliowl.hungyi-tw.net",
+    ("id-badge-2", "teal", "履歷系統", "CV builder", "https://foliowl.hungyi-tw.net/", "foliowl.hungyi-tw.net",
      "foliowl：版本化的經歷庫與學術履歷產生器。",
      "foliowl: a versioned experience archive and academic CV builder.",
      "自架", "Self-hosted"),
-    ("貓頭鷹教檢", "Owl Teacher Exam", "https://ian933024.github.io/teacher_exam/notes/#/",
+    ("school", "orange", "貓頭鷹教檢", "Owl Teacher Exam", "https://ian933024.github.io/teacher_exam/notes/#/",
      "ian933024.github.io",
      "教師資格考的筆記與複習工具。",
      "Notes and revision tool for the teacher certification exam.", "", ""),
-    ("農園管理", "Garden", "https://garden.hungyi-tw.net/", "garden.hungyi-tw.net",
+    ("plant-2", "green", "農園管理", "Garden", "https://garden.hungyi-tw.net/", "garden.hungyi-tw.net",
      "農園的管理系統，需登入。",
      "Garden management system. Sign-in required.",
      "自架", "Self-hosted"),
     # 以下都是 Google 上的私人檔案：網址會跟著公開 repo 曝光，安全完全靠 Google 的
     # 共用設定。務必維持「限制存取」，不要改成「知道連結的任何人」。
-    ("密碼本", "Password sheet",
+    ("key", "red", "密碼本", "Password sheet",
      "https://docs.google.com/spreadsheets/d/1InUixg8SxBG9a3TpHuBSpj2uEVCcyUcnoZn4xF9OMgQ/edit",
      "docs.google.com",
      "個人帳號密碼整理的試算表，需登入 Google。",
      "Spreadsheet of personal account credentials. Requires Google sign-in.",
      "Google 試算表", "Google Sheets"),
-    ("實驗室 meeting 簡報", "Lab meeting slides",
+    ("presentation", "pink", "實驗室 meeting 簡報", "Lab meeting slides",
      "https://drive.google.com/drive/folders/1Uns6sUlK_I_xnMAtGI1djibGdCFnG62J",
      "drive.google.com",
      "實驗室 meeting 的簡報資料夾，需登入 Google。",
      "Folder of lab meeting slides. Requires Google sign-in.",
      "Google 雲端", "Google Drive"),
-    ("個人資產統計", "Personal assets",
+    ("chart-pie", "gold", "個人資產統計", "Personal assets",
      "https://docs.google.com/spreadsheets/d/165ejiYBaud9thtQy3Ik8x67ln7EKzKsWmmSlHnjG954/edit",
      "docs.google.com",
      "個人資產的統計試算表，需登入 Google。",
      "Spreadsheet tracking personal assets. Requires Google sign-in.",
      "Google 試算表", "Google Sheets"),
-    ("交大報銷記錄表", "NYCU reimbursements",
+    ("receipt", "blue", "交大報銷記錄表", "NYCU reimbursements",
      "https://docs.google.com/spreadsheets/d/1geOx7MB7JZ5WzYLzpiELC8g3_DRjtCYGHvRCPE8Vs5k/edit",
      "docs.google.com",
      "交大報銷項目的記錄試算表。",
@@ -640,19 +695,28 @@ DASH_BOOT = """<script>
   </script>"""
 
 
+def dash_icon(name, tone):
+    paths = ''.join('<path d="' + d + '"/>' for d in DASH_ICONS[name])
+    return ('<span class="d-icon" data-tone="' + tone + '" aria-hidden="true">'
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+            'stroke-linecap="round" stroke-linejoin="round">' + paths + '</svg></span>')
+
+
 def dash_tile(item):
-    title_zh, title_en, href, host, desc_zh, desc_en, tag_zh, tag_en = item
+    icon, tone, title_zh, title_en, href, host, desc_zh, desc_en, tag_zh, tag_en = item
     external = not href.startswith(SITE)
     attrs = ' target="_blank" rel="noopener"' if external else ''
     chip = ('<span class="d-chip">' + t(tag_zh, tag_en) + '</span>') if tag_zh else ''
     return ('          <li><a class="d-tile" href="' + href + '"' + attrs + '>\n'
+            '            ' + dash_icon(icon, tone) + '\n'
+            '            <span class="d-tile__body">\n'
             '            <span class="d-tile__top">\n'
             '              <span class="d-tile__name">' + t(title_zh, title_en) + '</span>\n'
-            '              ' + chip + '\n'
             '              <span class="d-tile__arrow" aria-hidden="true">↗</span>\n'
             '            </span>\n'
             '            <span class="d-tile__desc">' + t(desc_zh, desc_en) + '</span>\n'
-            '            <span class="d-tile__foot mono"><span class="d-tile__host">' + host + '</span></span>\n'
+            '            <span class="d-tile__foot mono"><span class="d-tile__host">' + host + '</span>' + chip + '</span>\n'
+            '            </span>\n'
             '          </a></li>')
 
 
